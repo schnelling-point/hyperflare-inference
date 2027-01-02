@@ -17,6 +17,8 @@ mod unix;
 pub use unix::*;
 #[cfg(windows)]
 mod windows;
+#[cfg(not(target_os = "linux"))]
+pub use map_host as map_host_nonblocking_thp;
 #[cfg(windows)]
 pub use windows::*;
 #[cfg(windows)]
